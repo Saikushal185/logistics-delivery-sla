@@ -1,0 +1,16 @@
+version: 2
+models:
+  - name: fct_orders
+    description: "Order-level delivery performance fact."
+    columns:
+      - name: order_id
+        tests: [not_null, unique]
+      - name: on_time
+        tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+  - name: delivery_by_state
+    columns:
+      - name: customer_state
+        tests: [not_null, unique]
