@@ -1,0 +1,23 @@
+HOW TO RUN — Logistics & Delivery SLA Analytics
+========================================================
+
+1. Install dependencies:
+     pip install -r requirements.txt
+
+2. Build the warehouse (downloads/generates data, runs dbt
+   models AND data tests in dependency order):
+     ./run.sh
+
+3. Launch the dashboard:
+     streamlit run app.py
+
+4. (Optional) Explore model lineage docs:
+     export DBT_PROFILES_DIR=$PWD
+     dbt docs generate && dbt docs serve
+
+Notes:
+ - dbt profile is local (profiles.yml -> warehouse.duckdb); no
+   external warehouse needed.
+ - Outputs land in warehouse.duckdb (query with the app).
+
+Requires Python 3.10+. First run may download the dataset.
