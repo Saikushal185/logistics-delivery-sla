@@ -1,38 +1,22 @@
-# Logistics & Delivery SLA Analytics
+# Where should delivery operations investigate first?
 
-**Domain:** Ops / Logistics  ·  **Stack:** dbt · DuckDB · Streamlit
+**São Paulo had 1,820 late deliveries out of 40,494 eligible orders (4.49%)**. It accounted for the largest number of affected orders. Alagoas had the highest rate (85/397, 21.41%). These are historical Olist results.
 
-## Business question
-Are we delivering on time, and where are the bottlenecks and cost drivers?
+**Acceptance test** Build from the three raw CSVs, open the overview, then run the independent raw-order SQL below. Both return **6,534 late / 96,470 eligible (6.77%)**. Counting item rows would report **7,264** late.
 
-## Data
-E-commerce orders modelled on the **Olist Brazilian E-Commerce** schema (orders + order_items: timestamps, state, freight, distance). Seeded synthetic; swap in the real Olist CSVs unchanged.
+![Delivery overview](reports/desktop.png)
 
-## Approach
-- dbt staging → marts modelling on DuckDB
-- On-time-delivery %, delay vs estimate, undelivered rate per order
-- Delivery & freight performance by state + monthly SLA trend
-- dbt tests: not_null / unique / accepted_values
+## Reproduce
 
-## Key findings (from the latest run)
+From this repository with Python 3.12, activate a virtual environment and run:
 
-
-> Numbers are produced by the pipeline itself and written to `reports/`. They
-> refresh every time you run it.
-
-## Project structure
-- `src/get_data.py — generate Olist-style raw CSVs`
-- `models/staging/*.sql — typed, validated sources`
-- `models/marts/*.sql — fct_orders, delivery_by_state, monthly_sla`
-- `models/marts/schema.yml — dbt data tests`
-- `app.py — Streamlit BI layer on the dbt marts`
-
-## Run it
-```bash
+```sh
 pip install -r requirements.txt
-./run.sh                 # generates data, builds dbt models, runs tests
-streamlit run app.py     # interactive dashboard
-dbt docs generate && dbt docs serve   # model lineage
+curl -L https://www.kaggle.com/api/v1/datasets/download/olistbr/brazilian-ecommerce -o olist.zip
+python -m zipfile -e olist.zip raw
+dbt build --profiles-dir . --vars "dataset: olist"
+python -c "import duckdb,pathlib; print(duckdb.connect().execute(pathlib.Path('verify.sql').read_text()).fetchall())"
+streamlit run app.py
 ```
 
-*Part of a 10-project data-analytics portfolio (analyst + analytics-engineering).*
+For the seeded demo, run `python src/get_data.py` then `dbt build --profiles-dir .` and restart Streamlit. The demo lacks carrier scans. See [operations brief](reports/brief.md) and [technical handoff](HANDOFF.md).

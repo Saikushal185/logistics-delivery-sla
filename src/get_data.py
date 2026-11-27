@@ -2,9 +2,7 @@
 
 Models the public **Olist Brazilian E-Commerce** schema (orders +
 order_items): order timestamps (purchase / delivered / estimated), customer
-state, freight value, product category, and a delivery distance proxy. Swap in
-the real Olist CSVs (olist_orders_dataset.csv, olist_order_items_dataset.csv)
-and the dbt models work unchanged. Seeded and reproducible, with realistic
+state, freight value, product category, and a delivery distance proxy. Seeded and reproducible, with realistic
 delays so on-time-delivery and SLA analysis have signal.
 """
 from pathlib import Path
