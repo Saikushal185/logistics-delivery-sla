@@ -4,6 +4,10 @@
 
 **Acceptance test** Build from the three raw CSVs, open the overview, then run the independent raw-order SQL below. Both return **6,534 late / 96,470 eligible (6.77%)**. Counting item rows would report **7,264** late.
 
+[Watch the 21-second demo — Compare late-order count and late rate by state](reports/demo.mp4)
+
+Music excerpt from “Happy Beats / Business Moves, Vol. 1” by [Sascha Ende](https://ende.app/), trimmed and mixed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 ![Delivery overview](reports/desktop.png)
 
 ## Reproduce
